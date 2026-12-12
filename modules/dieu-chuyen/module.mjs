@@ -2,7 +2,7 @@
 // [2026-12-11 10:19 PM Johnny Chu - Chu Hoàng Anh] BAS-05 — module dieu-chuyen: action trên Runner, chỉ import @bizcity/module-sdk (REUSE defineModule / defineAction / branchOf / idempotency của lõi).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineModule, defineAction, Errors, sql, z } from '@bizcity/module-sdk';
+import { defineModule, defineAction, Errors, sql, transferDocumentSchema, z } from '@bizcity/module-sdk';
 import { xuat, nhan, tra, chungTu, dangDi, LoiNghiepVu } from './nghiep-vu.mjs';
 
 const manifest = JSON.parse(readFileSync(new URL('./bizcity.module.json', import.meta.url), 'utf8'));
@@ -21,11 +21,15 @@ async function docPhieu(tx, tenantId, so, khoa) {
   return toApp(r.rows[0]);
 }
 
+// [2026-12-13 02:43 AM Johnny Chu - Chu Hoàng Anh] BAS-11 — lõi beta.21 xuất lại hợp đồng chứng từ ở module-sdk (obs-0001 xong) ⇒ module tự kiểm TRƯỚC khi ghi hàng chờ; bỏ lớp nối ke-toan/ và phụ thuộc @bizcity/contracts
+/** Chứng từ đúng hợp đồng `transfer` mới được vào hàng chờ; sai ⇒ ném lỗi, cả bước lùi lại. */
+export const kiemChungTu = (doc) => transferDocumentSchema.parse(doc);
+
 // [2026-12-12 12:03 AM Johnny Chu - Chu Hoàng Anh] BAS-05 — LCQ max-params: chứng từ của bước đi cùng một đối tượng { doc, buoc }
 async function luu(tx, tenantId, p, { doc, buoc }) {
   await sql`UPDATE ${sql.table(`${T}.phieu`)} SET trang_thai = ${p.trangThai}, dong = ${JSON.stringify(p.dong)}::jsonb, lan_nhan = ${p.lanNhan}, updated_at = now()
             WHERE tenant_id = ${tenantId} AND so = ${p.so}`.execute(tx);
-  if (doc) await sql`INSERT INTO ${sql.table(`${T}.chung_tu`)} (tenant_id, doc_key, phieu_so, buoc, doc) VALUES (${tenantId}, ${doc.docKey}, ${p.so}, ${buoc}, ${JSON.stringify(doc)}::jsonb)`.execute(tx);
+  if (doc) await sql`INSERT INTO ${sql.table(`${T}.chung_tu`)} (tenant_id, doc_key, phieu_so, buoc, doc) VALUES (${tenantId}, ${doc.docKey}, ${p.so}, ${buoc}, ${JSON.stringify(kiemChungTu(doc))}::jsonb)`.execute(tx);
 }
 
 /** Lỗi nghiệp vụ ⇒ lỗi kiểm dữ liệu của lõi (400, mã ổn định trong details). */

@@ -6,8 +6,8 @@
  "kind": "business-app",
  "name": "opensilk-pilot",
  "summary": {
-  "en": "Pilot of the Business App Starter (bizcity-platform PHASE-006): stock transfer between two stores on the OpenSilk Universal App Runner, core open-silk 0.8.0-beta.20.",
-  "vi": "Pilot của Business App Starter (bizcity-platform PHASE-006): điều chuyển hàng giữa hai cửa hàng trên Universal App Runner của OpenSilk, lõi open-silk 0.8.0-beta.20."
+  "en": "Pilot of the Business App Starter (bizcity-platform PHASE-006): stock transfer between two stores on the OpenSilk Universal App Runner, core open-silk 0.8.0-beta.22.",
+  "vi": "Pilot của Business App Starter (bizcity-platform PHASE-006): điều chuyển hàng giữa hai cửa hàng trên Universal App Runner của OpenSilk, lõi open-silk 0.8.0-beta.22."
  },
  "domain": "retail",
  "intents": [
@@ -16,7 +16,7 @@
  "foundations": [
   {
    "entity_id": "opensilk",
-   "version": "0.8.0-beta.20"
+   "version": "0.8.0-beta.22"
   }
  ],
  "trust": {

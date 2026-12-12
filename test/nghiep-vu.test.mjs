@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { xuat, nhan, tra, chungTu, dangDi } from '../modules/dieu-chuyen/nghiep-vu.mjs';
-import { kiemChungTu } from '../ke-toan/chung-tu.mjs';
+import { kiemChungTu } from '../modules/dieu-chuyen/module.mjs';
 
 const PHIEU = {
   so: 'DC-0001', tuChiNhanh: 'CH-A', denChiNhanh: 'CH-B', trangThai: 'nhap',
@@ -61,9 +61,9 @@ test('ngoại lệ BUSINESS-SPEC §5: nhận quá số đi đường, xuất hai
   assert.equal(dangDi(p.dong[0]), 8, 'phiếu gốc không bị sửa (thuần)');
 });
 
-test('chứng từ sai hợp đồng bị chặn ở lớp nối trước khi gửi kế toán', () => {
+test('chứng từ sai hợp đồng bị chặn trước khi vào hàng chờ gửi kế toán', () => {
   const p = xuat(PHIEU);
   const doc = chungTu(p, 'xuat', p.dong.map((d) => ({ dong: d, sl: d.xuat })), { ngay: '2026-12-11' });
-  assert.throws(() => kiemChungTu({ ...doc, lines: [] }), /sai hợp đồng transfer: lines/);
+  assert.throws(() => kiemChungTu({ ...doc, lines: [] }), /lines/);
   assert.throws(() => kiemChungTu({ ...doc, docDate: '11/12/2026' }), /docDate/);
 });

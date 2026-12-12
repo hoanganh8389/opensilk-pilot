@@ -7,10 +7,10 @@
  */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { freshDb, addTenant, testServer, testDbSkip } from '@bizcity/testing';
+import { freshDb, addTenant, signIn, testServer, testDbSkip } from '@bizcity/testing';
 
 const skip = testDbSkip();
-let srv, url, A, B, tA, tB, ton;
+let srv, url, A, B, tA, tB, tXem, ton;
 
 const apDung = (doc) => {
   const dau = doc.leg === 'out' ? -1 : 1;
@@ -31,16 +31,19 @@ before(async () => {
   assert.deepEqual(r.errors, [], 'cài module');
   A = await addTenant(url, 'shop-a');
   B = await addTenant(url, 'shop-b');
-  const { phienDangNhap } = await import('./_phien.mjs');
-  tA = await phienDangNhap(url, A);
-  tB = await phienDangNhap(url, B);
+  // [2026-12-13 02:43 AM Johnny Chu - Chu Hoàng Anh] BAS-11 — signIn của @bizcity/testing (lõi beta.22, obs-0002 xong) thay bản tạm test/_phien.mjs
+  const { registerRoles } = await import('@bizcity/platform/core/roles');
+  registerRoles('pilot', [{ key: 'chi_xem', label: 'Chỉ xem', permissions: ['documents:read'] }]);
+  tA = (await signIn(url, A, { role: 'owner' })).headers;
+  tB = (await signIn(url, B, { role: 'owner' })).headers;
+  tXem = (await signIn(url, A, { role: 'chi_xem' })).headers;
   srv = await testServer({ modules, migrations, root: new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
   await srv.app.ready();
 });
 after(async () => { await srv?.close(); });
 
 test('ví dụ BUSINESS-SPEC §4 trên Runner: lập → xuất 8 → nhận 6 → trả 2 ⇒ phiếu đóng, đi đường 0; 3 chứng từ đúng hợp đồng; áp lên kế toán giả ⇒ A 14, B 6, tổng 20', { skip }, async () => {
-  const { kiemChungTu } = await import('../ke-toan/chung-tu.mjs');
+  const { kiemChungTu } = await import('../modules/dieu-chuyen/module.mjs');
   const tao = await goi(tA, 'POST', '/api/v1/m/dieu-chuyen/phieu', { so: 'DC-0001', tuChiNhanh: 'CH-A', denChiNhanh: 'CH-B', ngay: '2026-12-11',
     dong: [{ lineKey: '1', sku: 'SUA01', ten: 'Sữa bột 900g', dvt: 'Hộp', sl: 8, lotNo: 'B02', expDate: '2026-12-31' }] }, 'khoa-tao-1');
   assert.equal(tao.statusCode, 201, tao.body);
@@ -74,6 +77,18 @@ test('đơn vị khác không thấy phiếu (RLS của lõi); thiếu đăng nh
   assert.equal((await goi(tB, 'GET', '/api/v1/m/dieu-chuyen/phieu/DC-0001')).statusCode, 404);
   assert.equal((await goi(tB, 'GET', '/api/v1/m/dieu-chuyen/chung-tu?so=DC-0001')).json().data.length, 0);
   assert.equal((await goi({}, 'GET', '/api/v1/m/dieu-chuyen/phieu/DC-0001')).statusCode, 401);
+});
+
+// [2026-12-13 02:43 AM Johnny Chu - Chu Hoàng Anh] BAS-11 — ca quyền: cùng đơn vị, vai chỉ xem đọc được nhưng không ghi được
+test('vai chỉ xem: đọc phiếu được, lập / xuất / nhận / trả ⇒ 403, phiếu không đổi', { skip }, async () => {
+  const truoc = await goi(tXem, 'GET', '/api/v1/m/dieu-chuyen/phieu/DC-0001');
+  assert.equal(truoc.statusCode, 200, truoc.body);
+  const ngay = '2026-12-13';
+  const dong = [{ lineKey: '1', sku: 'SUA01', sl: 1 }];
+  const viec = [['phieu', { so: 'DC-0009', tuChiNhanh: 'CH-A', denChiNhanh: 'CH-B', ngay, dong }], ['phieu/DC-0001/xuat', { ngay }], ['phieu/DC-0001/nhan', { ngay, dong: [{ lineKey: '1', sl: 1 }] }], ['phieu/DC-0001/tra', { ngay }]];
+  for (const [i, [duong, than]] of viec.entries()) assert.equal((await goi(tXem, 'POST', `/api/v1/m/dieu-chuyen/${duong}`, than, `khoa-xem-${i}-x`)).statusCode, 403, duong);
+  assert.equal((await goi(tA, 'GET', '/api/v1/m/dieu-chuyen/phieu/DC-0009')).statusCode, 404, 'không có phiếu nào được lập');
+  assert.deepEqual((await goi(tXem, 'GET', '/api/v1/m/dieu-chuyen/phieu/DC-0001')).json().data, truoc.json().data);
 });
 
 // [2026-12-11 10:38 PM Johnny Chu - Chu Hoàng Anh] BAS-05 — thêm sau đột biến: nhận nhiều lần phải ra chứng từ riêng (docKey theo lần), ghi không khoá ⇒ 400.
