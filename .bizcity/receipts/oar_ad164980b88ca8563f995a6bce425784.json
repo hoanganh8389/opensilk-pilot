@@ -1,0 +1,28 @@
+{
+  "schema_version": "bizcity_agent_receipt@1",
+  "run_id": "d3962209-6ece-452f-b839-a145399e62b7",
+  "repo": "hoanganh8389/opensilk-pilot",
+  "work": {
+    "base_sha": "be4a7acd007196fdb8c06dc0c4779e0a6b134a02",
+    "files": 1,
+    "files_digest": "sha256:9a6da4fe6cf9b0bf5c185f7f8da615ab38e84cc4e4eeda9a041278fa198f554f"
+  },
+  "discovery": [],
+  "decisions": [
+    {
+      "capability": "open-agent.claim",
+      "decision": "KNOWLEDGE",
+      "reason": "the maintainer lists their agent in this repository"
+    }
+  ],
+  "evidence": [],
+  "policy": "opensilk_common@1",
+  "created_at": "2026-12-12T15:02:56Z",
+  "receipt_id": "oar_ad164980b88ca8563f995a6bce425784",
+  "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+  "signature": {
+    "alg": "ed25519",
+    "public_key": "tsAgTfZCFHtcgPdrs1yAy5/CrMsDLnsrqtwl7F7CE6k=",
+    "value": "nyuH305ZmDDN8sFDBuw1WhXHkg23JPdlK4XrwF17KUFUeDAxilJVIdmQkKyVvmx671kSKiE/lbDIfyW7N/ZIDw=="
+  }
+}
