@@ -1,0 +1,70 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "run_id": "20261212T194535752Z-552da6d8eced039f",
+  "repo": "opensilk-pilot",
+  "scope": {
+    "mode": "full",
+    "name": "dieu-chuyen"
+  },
+  "kind": "acceptance",
+  "runner": "node:test",
+  "runner_version": "v24.15.0",
+  "source": {
+    "commit": "43d89f360627ced01ee5f539188d7d9a2497eaa2",
+    "dirty": false,
+    "lock_digest": "sha256:fa13a9a4e7d3e2f4f37215a2fbee5f375af4b6a4b39d1230d1bae1a4332568f9",
+    "core_version": "0.8.0-beta.22"
+  },
+  "recipe": {
+    "command": [
+      "node",
+      "--test",
+      "test/dieu-chuyen.test.mjs",
+      "test/nghiep-vu.test.mjs"
+    ],
+    "missing": [
+      "config_digest",
+      "test_digest",
+      "fixture_digest",
+      "source_digest"
+    ]
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node v24.15.0",
+    "db_engine": "postgres"
+  },
+  "started_at": "2026-12-12T19:45:35.752Z",
+  "finished_at": "2026-12-12T19:45:41.905Z",
+  "duration_ms": 6139,
+  "status": "PASS",
+  "exit_code": 0,
+  "counts": {
+    "level": "case",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "metrics": [],
+  "artifacts": [
+    {
+      "path": "artifacts/output.log",
+      "media_type": "text/plain",
+      "sha256": "sha256:7facb48bc6e3be05c5b94d290fd8afbb35e7f32f80e4696fdbe8c5921389cbc3",
+      "bytes": 1472,
+      "visibility": "private",
+      "availability": "present"
+    }
+  ],
+  "relations": {},
+  "provenance": {
+    "type": "machine",
+    "tool": "@bizcity/testing/evidence",
+    "tool_version": "0.8.0-beta.22"
+  }
+}

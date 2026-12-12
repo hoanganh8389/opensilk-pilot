@@ -1,0 +1,24 @@
+{
+  "schema": "bizcity_app@1",
+  "id": "opensilk-pilot",
+  "name": "Điều chuyển hàng giữa hai cửa hàng (pilot)",
+  "repo": "hoanganh8389/opensilk-pilot",
+  "public": true,
+  "runtime": "node-ts",
+  "license": "GPL-2.0-or-later",
+  "paid": false,
+  "axes": {
+    "owns": [],
+    "uses": [
+      "tenant",
+      "user"
+    ]
+  },
+  "contracts": [
+    "bizcity_spine@1"
+  ],
+  "docs": {
+    "canon": "docs/00-CANON.md"
+  },
+  "notes": "App thử của PHASE-006, không phải sản phẩm. Phiếu điều chuyển và hàng chờ chứng từ là dữ liệu của app; tồn kho, thẻ kho, sổ thuộc Open-Kế toán."
+}
