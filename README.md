@@ -8,13 +8,14 @@ Pilot of the **Business App Starter** (bizcity-platform PHASE-006, BAS-05): a sm
 
 | | |
 |---|---|
-| Runs on | [open-silk](https://github.com/hoanganh8389/open-silk) `0.8.0-beta.20`, Universal App Runner (`@bizcity/server`) |
+| Runs on | [open-silk](https://github.com/hoanganh8389/open-silk) `0.8.0-beta.22`, Universal App Runner (`@bizcity/server`) |
 | Set up with | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) `opensilk-init` + `starter` |
 | Business description | [docs/BUSINESS-SPEC.md](docs/BUSINESS-SPEC.md) |
 | What is reused, what is written | [docs/CAPABILITY-MAP.md](docs/CAPABILITY-MAP.md) |
+| Layers and boundaries | [docs/architecture/README.md](docs/architecture/README.md) |
 | When it is done | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) |
 
-**Status:** skeleton runs on the released core (migrate, install, start). The transfer slice is being built; results and the reuse map are recorded in the docs above.
+**Status:** the transfer slice works end to end on a real Postgres: 7 of 7 acceptance tests pass, checked locally only because CI is not running. Not done: sending documents to a live Open-Kế toán, branch-level permissions (waiting on the core), screens.
 
 ## Run
 

@@ -8,13 +8,14 @@ Pilot của **Business App Starter** (bizcity-platform PHASE-006, BAS-05): một
 
 | | |
 |---|---|
-| Chạy trên | [open-silk](https://github.com/hoanganh8389/open-silk) `0.8.0-beta.20`, Universal App Runner (`@bizcity/server`) |
+| Chạy trên | [open-silk](https://github.com/hoanganh8389/open-silk) `0.8.0-beta.22`, Universal App Runner (`@bizcity/server`) |
 | Dựng bằng | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) `opensilk-init` + `starter` |
 | Mô tả nghiệp vụ | [docs/BUSINESS-SPEC.md](docs/BUSINESS-SPEC.md) |
 | Dùng lại gì, viết gì | [docs/CAPABILITY-MAP.md](docs/CAPABILITY-MAP.md) |
+| Lớp và ranh giới | [docs/architecture/README.md](docs/architecture/README.md) |
 | Khi nào xong | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) |
 
-**Trạng thái:** khung chạy được trên lõi đã phát hành (migrate, install, start). Lát điều chuyển đang làm; kết quả và bản đồ dùng lại ghi ở các tài liệu trên.
+**Trạng thái:** lát điều chuyển chạy trọn trên Postgres thật, 7/7 ca nghiệm thu đạt; mới kiểm trên máy vì CI chưa chạy được. Chưa làm: gửi chứng từ vào Open-Kế toán thật, quyền theo chi nhánh (chờ lõi), màn hình.
 
 ## Chạy
 
