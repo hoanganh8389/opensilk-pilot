@@ -29,7 +29,7 @@ Dựng máy chủ HTTP thứ hai · chép hoặc import ruột gói lõi · modu
 
 ## 4. Khuôn tài liệu
 
-<!-- bizcity:khung@1 — bảng ánh xạ khuôn; giữ hai dấu, sửa đường dẫn -->
+<!-- bizcity:skeleton@1 — bảng ánh xạ khuôn; giữ hai dấu, sửa đường dẫn -->
 | Ô khuôn | Tệp thật | Ghi chú |
 |---|---|---|
 | CANON | `docs/00-CANON.md` | |
@@ -39,4 +39,4 @@ Dựng máy chủ HTTP thứ hai · chép hoặc import ruột gói lõi · modu
 | CAPABILITY-MAP | `docs/CAPABILITY-MAP.md` | |
 | ACCEPTANCE | `docs/ACCEPTANCE.md` | |
 | CONTRIBUTING | `CONTRIBUTING.md` | |
-<!-- /bizcity:khung -->
+<!-- /bizcity:skeleton -->

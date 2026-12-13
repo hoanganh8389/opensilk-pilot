@@ -29,6 +29,14 @@ node ops.mjs migrate && node ops.mjs install && node main.mjs
 
 GPL-2.0-or-later, see [LICENSE](LICENSE).
 
+<!-- bizcity:silk-value:start -->
+## Business capabilities and Silk Threads
+
+No Silk Thread yet and no capability inventory: the number of capabilities is UNKNOWN, not zero.
+
+**Efficiency:** not measured. Thread counts say nothing about token or cost savings.
+<!-- bizcity:silk-value:end -->
+
 <!-- opensilk:footer:start -->
 ---
 
