@@ -11,7 +11,8 @@
  },
  "domain": "retail",
  "intents": [
-  "inventory-management"
+  "inventory-management",
+  "less-rebuilding"
  ],
  "foundations": [
   {
