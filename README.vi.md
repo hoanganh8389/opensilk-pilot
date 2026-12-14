@@ -42,9 +42,9 @@ Chưa có Silk Thread nào và chưa kiểm kê nghiệp vụ: số nghiệp v�
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Bắt đầu với 90% đã hoàn tất.**
+**Bắt đầu với 90% đã hoàn tất** (mục tiêu).
 
-Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
+Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút (mục tiêu).
 
 Không cần xây dựng mọi thứ từ đầu. Chỉ cần tập trung vào nghiệp vụ đặc thù của bạn.
 

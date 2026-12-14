@@ -42,11 +42,11 @@ No Silk Thread yet and no capability inventory: the number of capabilities is UN
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Start with 90% done.**
+**Start with 90% done** (design target).
 
-One Business Document. One App. 10 Minutes.
+One Business Document. One App. 10 Minutes (target).
 
-- 90% of the foundation is ready.
+- 90% of the foundation ready (target).
 - Focus on your unique business logic.
 - Build with trust.
 - Connect applications by design.
