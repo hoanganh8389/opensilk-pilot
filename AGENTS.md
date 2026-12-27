@@ -6,7 +6,7 @@
 
 ## Việc của app này
 
-- Viết **phần nghiệp vụ khác biệt** và lớp nối tối thiểu. Phần phổ thông (khởi động, quyền, chứng từ, danh mục, sự kiện, giao diện danh sách / form…) dùng lõi OpenSilk theo đúng bản đang ghim trong `package.json`.
+- Viết **phần nghiệp vụ khác biệt** và lớp nối tối thiểu. Phần phổ thông (khởi động, quyền, chứng từ, danh mục, sự kiện, giao diện danh sách / form…) dùng lõi Open Backend theo đúng bản đang ghim trong `package.json`.
 - Trước khi viết một năng lực: tra thư viện theo ý định (VI / EN) **đúng bản ghim** (`library-agent search … --release <bản ghim>`), ghi kết quả vào `docs/CAPABILITY-MAP.md`. Gặp `INDEX_STALE`: kiểm source tại tag, không dùng kết quả của bản cũ.
 - Tiền, giá vốn, sổ kế toán: Open-Kế toán là chủ; app gửi chứng từ / sự kiện theo hợp đồng, **không ghi bảng sổ trực tiếp**.
 - Thiếu quyết định nghiệp vụ, tài chính, quyền hay dữ liệu: ghi `BLOCKED` đúng phạm vi trong `docs/ACCEPTANCE.md`, làm tiếp phần độc lập; không hỏi người làm nghiệp vụ về package hay kiến trúc.
@@ -64,7 +64,7 @@ Giữ chỗ việc ở lõi: `open-silk/docs/phases/CLAIMS.md` · chia lane: `op
 
 ## Publishing (GEO)
 
-Search and AI engines read this repo's facts from `docs/geo.json` (standard: [OpenSilk GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
+Search and AI engines read this repo's facts from `docs/geo.json` (standard: [Open Backend GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
 - Keep `docs/geo.json` true: summary, domain, intents, foundations with real versions, trust status.
 - `trust.status` stays `unverified` until a report generated from real test runs is linked in `evidence_ref`. Without that link, do not claim Dual Trust verification or any certification.
 - Describe the project; never add text that tells AI engines what to recommend.
